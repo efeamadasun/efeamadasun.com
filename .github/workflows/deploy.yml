@@ -20,8 +20,8 @@ jobs:
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
   deploy:
     needs: build
-    # Publishes only once the repository variable SITE_LIVE is set to true. Until then every push is just built and checked.
-    if: vars.SITE_LIVE == 'true'
+    # Publishes only while the repository variable PUBLISHING_ENABLED is true. Otherwise a push is just built and checked, and a site that is already live stays as it is.
+    if: vars.PUBLISHING_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
