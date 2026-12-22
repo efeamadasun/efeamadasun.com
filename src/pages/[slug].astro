@@ -6,9 +6,14 @@ import { externalLinks, summary } from '../lib/text.mjs';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+  return posts.map((post, i) => {
+    const near = [post, posts[i - 1], posts[i + 1]].filter(Boolean).map((p) => `/${p.id}/`);
+    const far = posts.map((p) => `/${p.id}/`).filter((h) => !near.includes(h));
+    // Without scripts the lucky link still works, but always leads to the same post.
+    return { params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1], near, lucky: far[(i * 7) % far.length] } };
+  });
 }
-const { post, newer, older } = Astro.props;
+const { post, newer, older, near, lucky } = Astro.props;
 const description = summary(post.body);
 const url = `https://efeamadasun.com/${post.id}/`;
 ---
@@ -28,6 +33,20 @@ const url = `https://efeamadasun.com/${post.id}/`;
   </article>
   <nav class="foot" slot="foot" aria-label="More posts">
     {older ? <a href={`/${older.id}/`} rel="prev">← {older.data.title}</a> : <span></span>}
+    {lucky && <a class="luck" href={lucky} data-near={near.join(' ')}>Feeling lucky?</a>}
     {newer ? <a href={`/${newer.id}/`} rel="next">{newer.data.title} →</a> : <a href="/">All posts</a>}
   </nav>
 </Base>
+<script>
+  // Opens a random post that isn't this one or either neighbour. The list is only fetched when someone goes near the link.
+  const link = document.querySelector<HTMLAnchorElement>('.luck');
+  const near = link?.dataset.near?.split(' ') ?? [];
+  let list: Promise<void> | undefined;
+  const pick = () => (list ??= fetch('/posts.json').then((r) => r.json()).then((all: string[]) => {
+    const far = all.filter((h) => !near.includes(h));
+    if (far.length) link!.href = far[Math.floor(Math.random() * far.length)];
+  }).catch(() => {}));
+  for (const e of ['pointerenter', 'focus', 'touchstart']) link?.addEventListener(e, pick, { passive: true });
+  // Coming back with the back button gives a new pick.
+  addEventListener('pageshow', (e) => { if (e.persisted) list = undefined; });
+</script>
