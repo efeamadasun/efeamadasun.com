@@ -1,0 +1,6 @@
+---
+// A small flat die, for buttons and links.
+import { dots } from '../lib/dice.mjs';
+const { n, blue = false } = Astro.props;
+---
+<svg class:list={['mini', { blue }]} viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="7" />{[...Array(9).keys()].map((d) => <circle cx={8 + (d % 3) * 7} cy={8 + Math.floor(d / 3) * 7} r="2.5" hidden={!dots[n].includes(d)} />)}</svg>

@@ -21,7 +21,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .top a, .foot a { text-decoration: none; padding: 8px 0; }
 .foot { display: grid; grid-template-columns: 1fr auto 1fr; }
 .foot > :last-child { grid-column: 3; text-align: right; }
-@media (max-width: 700px) { .foot { grid-template-columns: 1fr 1fr; } .foot > :last-child { grid-column: 2; } .foot .luck { grid-area: 2 / 1 / 3 / 3; text-align: center; } }
+@media (max-width: 700px) { .foot { grid-template-columns: 1fr 1fr; } .foot > :last-child { grid-column: 2; } .foot .dice { grid-area: 2 / 1 / 3 / 3; text-align: center; } }
 .top a:hover, .foot a:hover { text-decoration: underline; }
 .top { align-items: center; flex-wrap: nowrap; }
 .links { display: flex; gap: clamp(12px, 3vw, 24px); }
@@ -84,25 +84,36 @@ main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position
 .hero::after { content: ''; position: absolute; inset: auto 0 0; z-index: 2; height: 2px; background: var(--ink); }
 body:has(.hero) .top { background: #eef2fc; }
 .hero .compact { margin-bottom: 0; }
-.lucky-button { display: inline-block; margin: 0 0 1.7em; padding: .62em 1.1em; border-radius: 9px; background: #1440c4; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; }
-.lucky-button:hover { background: #0c2c8c; }
-.lucky-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-/* The keyboard, wide screens only. It starts just after the tagline, which is about 15 of its own letters wide, and hangs from the line: the blue key stays just above it, and the line cuts off the rest. */
-.desk { display: none; fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.desk .body, .desk .keys { stroke-width: 2; stroke: color-mix(in srgb, var(--ink) 34%, var(--band)); }
-.desk .keys { fill: var(--bg); }
-.desk .letters { stroke: none; fill: color-mix(in srgb, var(--ink) 48%, var(--bg)); font-size: 18px; font-weight: 600; }
-.lucky { cursor: pointer; transition: transform .1s ease-out; }
-.lucky-key { pointer-events: auto; stroke: none; outline: none; }
-.lucky rect { fill: #1440c4; transition: fill .15s; }
-.lucky text { fill: #fff; font-size: 40px; font-weight: 700; letter-spacing: -.02em; }
-.lucky:hover rect { fill: #0c2c8c; }
-.lucky:active { transform: translateY(4px); }
-.lucky:focus-visible rect { stroke: var(--ink); stroke-width: 7; }
+.mini { flex: none; fill: #111; }
+.mini rect { fill: #fff; stroke: #111; stroke-width: 2; }
+.mini.blue { fill: #fff; }
+.mini.blue rect { fill: #1440c4; stroke: #1440c4; }
+.mini [hidden] { display: none; }
+.dice .mini { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+.roll-mini { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 1.5em; padding: 6px 0; font-size: 18px; font-weight: 700; text-decoration: none; }
+.roll-mini .says { margin-left: 4px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.roll-mini .mini { rotate: -9deg; transition: rotate .2s; }
+.roll-mini .mini + .mini { rotate: 11deg; }
+.roll-mini:hover .mini { rotate: 6deg; }
+.roll-mini.rolling .mini { animation: tumble .75s cubic-bezier(.2, .7, .3, 1); }
+.roll-mini.rolling .mini + .mini { animation-direction: reverse; }
+@keyframes tumble { 40% { translate: 0 -12px; } 70% { translate: 0 0; } 82% { translate: 0 -4px; } to { rotate: 720deg; } }
+.roll-table { display: none; }
 @media (min-width: 1000px) {
-  .lucky-button { display: none; }
   .hero { overflow-x: clip; clip-path: inset(-200px 0 0 0); }
-  .desk { --w: clamp(430px, 37vw, 490px); display: block; position: absolute; left: calc(var(--x) + 15.2 * var(--title) + 56px); bottom: calc(24px - .078 * var(--w)); width: var(--w); height: auto; overflow: visible; }
+  .roll-mini { display: none; }
+  /* The mat starts just after the tagline, which is about 15 of its own letters wide, and the line cuts off its near edge. */
+  .roll-table { display: block; position: absolute; left: calc(var(--x) + 15.2 * var(--title) + 40px); bottom: -84px; width: 560px; height: 420px; perspective: 1100px; perspective-origin: 50% 20%; color: #1440c4; text-decoration: none; pointer-events: none; }
+  .mat { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-9deg); pointer-events: auto; border-radius: 14px; outline: 2px solid #a9b3cc; background: linear-gradient(#c3cbe0 0 0) 0 0 / 100% 1px, #fff; background: repeating-linear-gradient(#0000 0 27px, #d9dfee 27px 28px), repeating-linear-gradient(90deg, #0000 0 27px, #d9dfee 27px 28px), #fff; }
+  .roll-table .says { position: absolute; left: 40px; right: 10px; top: 248px; white-space: nowrap; font-size: 42px; font-weight: 750; line-height: 1.05; letter-spacing: -.02em; transform: scaleY(1.25); transform-origin: top; }
+  .roll-table:hover .says { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+  .shadow { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 20px; background: rgb(17 30 80 / .34); filter: blur(9px); }
+  .die { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+  .face { position: absolute; left: -42px; top: -42px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; box-sizing: border-box; width: 84px; height: 84px; padding: 11px; border-radius: 9px; backface-visibility: hidden; }
+  .face i { width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+  .white .face i { background: #111; }
+  .roll-table:focus-visible { outline: 0; }
+  .roll-table:focus-visible .mat { outline: 4px solid var(--ink); }
 }
 .ruler.hundreds li { grid-template-columns: var(--edge) var(--rail) 2.35em minmax(0, 1fr); }
 
@@ -173,7 +184,7 @@ body:has(.hero) .top { background: #eef2fc; }
 .numeral { position: absolute; right: -.04em; bottom: -.1em; font-size: min(62vw, 780px); font-weight: 800; line-height: .8; letter-spacing: -.07em; color: color-mix(in srgb, var(--ink) 7%, var(--bg)); user-select: none; }
 
 @media (max-width: 600px) { .post figure svg text { font-size: 24px; } }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } *, ::details-content { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } *, ::details-content { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .post mark, .post blockquote { border: 1px solid; } }
 @media print { .top, .foot, .clip { display: none; } body { background: #fff; color: #000; } }
 @media (max-width: 600px) {

@@ -1,0 +1,105 @@
+---
+// The dice on the home page. Rolling them opens a random post. Without scripts they open the newest one.
+import { SIZE, table, pose, dots, faceTurns } from '../lib/dice.mjs';
+import MiniDie from './MiniDie.astro';
+const { fallback } = Astro.props;
+const start = [5, 3]; // the script below starts from the same two
+---
+{/* Narrow screens: two small dice and the words. */}
+<a class="roll roll-mini" href={fallback} title="Opens a random post"><MiniDie n={5} blue /><MiniDie n={3} /><span class="says">Roll the dice</span></a>
+
+{/* Wide screens: the dice on their mat. */}
+<a class="roll roll-table" href={fallback} title="Opens a random post">
+  <span class="mat">
+    <span class="says">Roll the dice</span>
+    {table.map((die, i) => {
+      const p = pose(die, start[i]);
+      return (
+        <Fragment>
+          <span class="shadow" style={`transform:${p.shadow};opacity:${p.fade}`}></span>
+          <span class:list={['die', die.look]} style={`transform:${p.cube}`} aria-hidden="true">
+            {[1, 2, 3, 4, 5, 6].map((f) => (
+              <span class="face" style={`transform:${faceTurns[f]} translateZ(${SIZE / 2}px);background-color:${p.shade[f]}`}>
+                {dots[f].map((d) => <i style={`grid-area:${Math.floor(d / 3) + 1}/${(d % 3) + 1}`}></i>)}
+              </span>
+            ))}
+          </span>
+        </Fragment>
+      );
+    })}
+  </span>
+</a>
+<script>
+  import { table, pose, dots } from '../lib/dice.mjs';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const any = (n: number) => Math.floor(Math.random() * n);
+  let busy = 0, kept = '';
+  // The post opened last, so that it never comes up twice in a row. The privacy page promises to store nothing on
+  // the device, so this only uses the tab's own history entry (for the back button) and the page the reader came from.
+  const last = (set?: string) => {
+    if (set) { kept = set; try { history.replaceState({ rolled: set }, ''); } catch {} }
+    return kept || history.state?.rolled || (document.referrer.startsWith(location.origin) ? new URL(document.referrer).pathname : '');
+  };
+
+  // Every post counts, including the ones in closed years. Never the same one twice in a row.
+  // Two house rules: snake eyes goes to the very first post, double six to the newest.
+  const choose = (a: number, b: number) => {
+    const all = [...document.querySelectorAll<HTMLAnchorElement>('.ruler li a')];
+    const rest = all.filter((l) => l.getAttribute('href') !== last());
+    const ruled = a + b === 2 ? all.at(-1) : a + b === 12 ? all[0] : undefined;
+    return ruled && rest.includes(ruled) ? ruled : rest[any(rest.length)] ?? all[0];
+  };
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.roll')) {
+    const says = link.querySelector<HTMLElement>('.says')!, words = says.textContent!;
+    const mini = link.classList.contains('roll-mini');
+    const cubes = [...link.querySelectorAll<HTMLElement>('.die')], shadows = [...link.querySelectorAll<HTMLElement>('.shadow')];
+
+    let resting = [5, 3];
+    const draw = (values: number[], t: number) => table.forEach((die, i) => {
+      const p = pose(die, values[i], t);
+      cubes[i].style.transform = p.cube;
+      shadows[i].style.transform = p.shadow;
+      shadows[i].style.opacity = String(p.fade);
+      [...cubes[i].children].forEach((f, k) => { (f as HTMLElement).style.backgroundColor = p.shade[k + 1]; });
+    });
+    const flat = (values: number[]) => link.querySelectorAll('.mini').forEach((svg, i) =>
+      svg.querySelectorAll('circle').forEach((c, d) => c.toggleAttribute('hidden', !dots[values[i]].includes(d))));
+
+    link.addEventListener('click', (e) => {
+      const values = [any(6) + 1, any(6) + 1];
+      const to = choose(values[0], values[1]);
+      if (!to) return;
+      const href = to.getAttribute('href')!;
+      link.setAttribute('href', href);
+      last(href);
+      // New tab, or someone who prefers no motion: go straight there.
+      if (still.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (busy) return;
+      const id = ++busy, began = performance.now(), away = mini ? 0 : 200, length = mini ? 750 : 1100, before = resting;
+      resting = values;
+      link.classList.add('rolling');
+      says.textContent = mini ? words : ' ';
+      let shown = 0;
+      const frame = (now: number) => {
+        if (id !== busy) return;
+        const t = Math.max(0, Math.min(1, (now - began - away) / length));
+        // First a flick that sends the dice away, then the roll that brings them back.
+        if (!mini) now - began < away ? draw(before, 1 - (now - began) / away) : draw(values, t);
+        else if (now - shown > 85) { flat(t < 0.85 ? [any(6) + 1, any(6) + 1] : values); shown = now; }
+        if (t < 1) return void requestAnimationFrame(frame);
+        if (mini) flat(values);
+        link.classList.remove('rolling');
+        if (!mini) {
+          says.textContent = to.textContent!.trim();
+          says.style.fontSize = `${Math.min(42, 980 / says.textContent.length)}px`;
+        }
+        setTimeout(() => { if (id === busy) { location.href = href; busy = 0; } }, mini ? 250 : 650);
+      };
+      requestAnimationFrame(frame);
+    });
+    // Coming back to this page finds the dice where they landed and the words back in place.
+    for (const name of ['pageshow', 'hashchange']) addEventListener(name, () => { busy = 0; link.classList.remove('rolling'); says.textContent = words; says.style.fontSize = ''; });
+  }
+</script>
