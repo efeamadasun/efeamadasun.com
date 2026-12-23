@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import { getPosts } from '../lib/posts';
 import { tagline } from '../lib/site.mjs';
-import { summary } from '../lib/text.mjs';
+import { fullLinks, summary } from '../lib/text.mjs';
 
 export async function GET(context) {
   const posts = await getPosts();
@@ -10,6 +10,6 @@ export async function GET(context) {
     description: tagline,
     site: context.site,
     customData: '<language>en</language>',
-    items: posts.map((p) => ({ title: p.data.title, pubDate: p.data.date, link: `/${p.id}/`, description: summary(p.body), content: p.rendered?.html })),
+    items: posts.map((p) => ({ title: p.data.title, pubDate: p.data.date, link: `/${p.id}/`, description: summary(p.body), content: fullLinks(p.rendered?.html) })),
   });
 }

@@ -5,6 +5,9 @@ export const externalLinks = (html) =>
   html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (all, before, url, after, label) =>
     url.startsWith(SITE) ? all : `<a ${before}href="${url}"${after} class="ext" target="_blank" rel="noopener">${label}${NOTE}</a>`);
 
+// Posts link to each other as /slug/. Outside the site (feed, Markdown copies) those links need the full address.
+export const fullLinks = (text = '') => text.replace(/(href="|src="|\]\()\/(?!\/)/g, `$1${SITE}/`);
+
 // The opening paragraph as plain text, for search results, feeds and llms.txt.
 export const summary = (body = '') => {
   const first = body.replace(/```[\s\S]*?```/g, '').trim().split(/\n\s*\n/)[0]
