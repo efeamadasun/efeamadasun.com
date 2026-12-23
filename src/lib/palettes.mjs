@@ -22,5 +22,5 @@ export const palettes = [
   { bg: '#5fdcd0', ink: '#00302c' },
 ];
 // The home page is always black on white, and nothing else is.
-export const home = { bg: '#ffffff', ink: '#111111' };
+export const home = { bg: '#ffffff', ink: '#111111', band: '#eef2fc' }; // band: the pale strip above the list
 export const paletteFor = (number, override) => palettes[((override ?? number) - 1) % palettes.length];

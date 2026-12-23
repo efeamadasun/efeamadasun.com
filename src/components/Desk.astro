@@ -18,7 +18,7 @@ const wide = [[0, 0, 1], [0, 1, 1.5], [0, 2, 1.75], [0, 3, 2.25], [0, 4, 1], [1,
     </g>
     <g class="letters">{keys.map(({ k, x, y }) => <text x={x + 13} y={y + 27}>{k}</text>)}</g>
     </g>
-    <a class="lucky" href={fallback}>
+    <a class="lucky lucky-key" href={fallback}>
       <title>Opens a random post</title>
       <rect x={3.25 * P} y={4 * P} width={5.5 * P - (P - K)} height={K} rx="9" />
       <text x={6 * P - 6} y={4 * P + K / 2} text-anchor="middle" dominant-baseline="central">Feeling lucky?</text>
@@ -26,9 +26,8 @@ const wide = [[0, 0, 1], [0, 1, 1.5], [0, 2, 1.75], [0, 3, 2.25], [0, 4, 1], [1,
   </g>
 </svg>
 <script>
-  const key = document.querySelector('.lucky');
   let last = '';
-  key?.addEventListener('click', () => {
+  for (const key of document.querySelectorAll('.lucky')) key.addEventListener('click', () => {
     // Every post counts, including the ones in closed years. Never the same one twice in a row.
     const all = [...document.querySelectorAll('.ruler li a')].map((a) => a.getAttribute('href')!).filter((h) => h !== last);
     if (all.length) key.setAttribute('href', (last = all[Math.floor(Math.random() * all.length)]));

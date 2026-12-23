@@ -15,8 +15,13 @@ const me = { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.
 ---
 <Base title="Efe Amadasun: notes on software" description={`${tagline} What the work teaches, including the parts I got wrong. By Efe Amadasun.`} {...home}
   data={{ '@type': 'Blog', name: 'Efe Amadasun', description: tagline, url: 'https://efeamadasun.com/', inLanguage: 'en', author: me }}>
-  <h1 class="tagline">{tagline}</h1>
-  <Subscribe compact />
+  <div class="hero" style={`--band:${home.band}`}>
+    <h1 class="tagline">{tagline}</h1>
+    {/* Narrow screens get a plain button. Wide ones get it as a key on the keyboard. */}
+    {posts[0] && <a class="lucky lucky-button" href={`/${posts[0].id}/`} title="Opens a random post">Feeling lucky?</a>}
+    <Subscribe compact />
+    {posts[0] && <Desk fallback={`/${posts[0].id}/`} />}
+  </div>
   <div class:list={['ruler', { hundreds: posts[0]?.data.number > 99 }]}>
     {/* The two newest years start open. Older ones start closed, but stay in the page, so search engines and the browser's own search still find them. */}
     {years.map((year, y) => (
@@ -45,5 +50,4 @@ const me = { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.
       </details>
     ))}
   </div>
-  {posts[0] && <Desk fallback={`/${posts[0].id}/`} />}
 </Base>
