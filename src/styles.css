@@ -88,6 +88,9 @@ body:has(.hero) .top { background: #eef2fc; }
 .mini rect { fill: #fff; stroke: #111; stroke-width: 2; }
 .mini.blue { fill: #fff; }
 .mini.blue rect { fill: #1440c4; stroke: #1440c4; }
+/* On dark pages the blue die turns white, with dark dots. */
+[data-tone='dark'] .mini.blue { fill: #111; }
+[data-tone='dark'] .mini.blue rect { fill: #fff; stroke: #fff; }
 .mini [hidden] { display: none; }
 .dice .mini { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
 .roll-mini { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 1.5em; padding: 6px 0; font-size: 18px; font-weight: 700; text-decoration: none; }
