@@ -13,13 +13,13 @@ if (!title) { console.error('The draft needs front matter with a title.'); proce
 
 const dir = new URL('../src/content/posts/', import.meta.url);
 const numbers = readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => Number(readFileSync(new URL(f, dir), 'utf8').match(/^number:\s*(\d+)/m)?.[1] ?? 0));
-const number = Math.max(0, ...numbers) + 1;;
+const number = Math.max(0, ...numbers) + 1;
 const slug = get('slug') ?? title.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
 const out = new URL(`${slug}.md`, dir);
 if (existsSync(out)) { console.error(`${slug}.md already exists. Edit it, or set a different slug.`); process.exit(1); }
 
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-const extra = ['idea', 'palette', 'short', 'draft'].filter((k) => get(k)).map((k) => `${k}: ${get(k)}\n`).join('');
+const extra = ['description', 'idea', 'palette', 'short', 'draft'].filter((k) => get(k)).map((k) => `${k}: ${k === 'description' ? JSON.stringify(get(k)) : get(k)}\n`).join('');
 writeFileSync(out, `---\nnumber: ${number}\ntitle: ${JSON.stringify(title)}\ndate: ${get('date') ?? today}\n${extra}---\n\n${m[2].trim()}\n`);
 console.log(`Wrote src/content/posts/${slug}.md as post ${number}`);
 process.exit(spawnSync('node', [fileURLToPath(new URL('./check-posts.mjs', import.meta.url))], { stdio: 'inherit' }).status ?? 1);

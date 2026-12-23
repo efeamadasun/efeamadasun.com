@@ -8,6 +8,7 @@ const posts = defineCollection({
     number: z.number().int().positive(),
     title: z.string(),
     date: z.coerce.date(),
+    description: z.string().max(160).optional(), // one plain line for search results, when the opening doesn't say what the post is about
     updated: z.coerce.date().optional(), // only for a real change of substance
     idea: z.string().optional(), // row ID in the idea bank, e.g. I003
     palette: z.number().int().min(1).max(20).optional(), // overrides the automatic colour

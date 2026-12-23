@@ -1,6 +1,11 @@
 // The words that describe the site, used on the home page, in search results, the feed and llms.txt.
 export const tagline = 'Measured thoughts on software.';
 export const role = 'Software Generalist';
+// Who writes this, in the form search engines read. The same everywhere, so they can tell it's one person.
+export const me = {
+  '@type': 'Person', '@id': 'https://efeamadasun.com/about/#efe', name: 'Efe Amadasun', url: 'https://efeamadasun.com/about/',
+  jobTitle: role, sameAs: ['https://www.linkedin.com/in/efeamadasun'],
+};
 
 // Contact address for the About page. Set it as a repository variable named CONTACT_EMAIL on GitHub
 // (Settings, Secrets and variables, Actions, Variables). Without it, the page explains the address in words.

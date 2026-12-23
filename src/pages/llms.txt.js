@@ -1,10 +1,9 @@
-import { getPosts, isoDate } from '../lib/posts';
+import { describe, getPosts, isoDate } from '../lib/posts';
 import { tagline } from '../lib/site.mjs';
-import { summary } from '../lib/text.mjs';
 
 export async function GET() {
   const posts = await getPosts();
-  const list = posts.map((p) => `- [${p.data.title}](https://efeamadasun.com/${p.id}.md): ${summary(p.body)} (${isoDate(p.data.date)})`).join('\n');
+  const list = posts.map((p) => `- [${p.data.title}](https://efeamadasun.com/${p.id}.md): ${describe(p)} (${isoDate(p.data.date)})`).join('\n');
   return new Response(`# Efe Amadasun
 
 > ${tagline} Written by Efe Amadasun. Most posts are 150 to 300 words.

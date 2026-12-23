@@ -2,8 +2,9 @@
 import MiniDie from '../components/MiniDie.astro';
 import Subscribe from '../components/Subscribe.astro';
 import Base from '../layouts/Base.astro';
-import { getPosts, colours, pad, isoDate } from '../lib/posts';
-import { externalLinks, summary } from '../lib/text.mjs';
+import { getPosts, colours, describe, pad, isoDate } from '../lib/posts';
+import { me } from '../lib/site.mjs';
+import { externalLinks } from '../lib/text.mjs';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
   });
 }
 const { post, newer, older, near, random } = Astro.props;
-const description = summary(post.body);
+const description = describe(post);
 const url = `https://efeamadasun.com/${post.id}/`;
 ---
 <Base title={post.data.title} description={description} {...colours(post)} image={post.id} article={isoDate(post.data.date)} markdown={`/${post.id}.md`}
@@ -23,7 +24,7 @@ const url = `https://efeamadasun.com/${post.id}/`;
     '@type': 'BlogPosting', headline: post.data.title, description, url, mainEntityOfPage: url, inLanguage: 'en',
     datePublished: isoDate(post.data.date), dateModified: isoDate(post.data.updated ?? post.data.date),
     image: `https://efeamadasun.com/og/${post.id}.png`,
-    author: { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.com/about/' },
+    author: me,
   }}>
   <div class="clip" aria-hidden="true"><div class="numeral" data-n={pad(post.data.number)}></div></div>
   <article class="post">

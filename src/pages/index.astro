@@ -4,16 +4,15 @@ import Dice from '../components/Dice.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { getPosts, colours, pad, monthName } from '../lib/posts';
 import { home } from '../lib/palettes.mjs';
-import { tagline } from '../lib/site.mjs';
+import { me, tagline } from '../lib/site.mjs';
 const posts = await getPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
 const count = (year) => {
   const n = posts.filter((p) => p.data.date.getUTCFullYear() === year).length;
   return `${n} ${n === 1 ? 'post' : 'posts'}`;
 };
-const me = { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.com/about/', jobTitle: 'Software Engineer', sameAs: ['https://www.linkedin.com/in/efeamadasun'] };
 ---
-<Base title="Efe Amadasun: notes on software" description={`${tagline} What the work teaches, including the parts I got wrong. By Efe Amadasun.`} {...home}
+<Base title="Efe Amadasun: notes on software" description={`${tagline} Short posts by Efe Amadasun about software, the people who build it and the working life around it.`} {...home}
   data={{ '@type': 'Blog', name: 'Efe Amadasun', description: tagline, url: 'https://efeamadasun.com/', inLanguage: 'en', author: me }}>
   <div class="hero" style={`--band:${home.band}`}>
     <h1 class="tagline">{tagline}</h1>
