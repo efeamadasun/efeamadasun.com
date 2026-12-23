@@ -7,8 +7,8 @@ export const role = 'Member of Technical Staff';
 export const contact = process.env.CONTACT_EMAIL ?? '';
 
 // Visitor counts by GoatCounter, without cookies. Put in the site code from the account: "efe" for efe.goatcounter.com.
-// Empty means no tracking at all. The privacy page changes to match.
-export const goatcounter = '';
+// Empty means no tracking at all. The privacy page changes to match, and nothing is counted until that page is live.
+export const goatcounter = 'efeamadasun';
 
 // Newsletter form. Stays hidden on the live site until "action" is filled in.
 // Kit:        action https://app.kit.com/forms/FORM_ID/subscriptions, field email_address

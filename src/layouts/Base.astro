@@ -50,6 +50,6 @@ const here = Astro.url.pathname;
     <main id="main" tabindex="-1"><slot /></main>
     <slot name="foot" />
     {showLegal && <footer class="legal-links"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a></footer>}
-    {goatcounter && <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}></script>}
+    {goatcounter && legalReady && <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}></script>}
   </body>
 </html>
