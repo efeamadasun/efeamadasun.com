@@ -1,6 +1,6 @@
 // The words that describe the site, used on the home page, in search results, the feed and llms.txt.
 export const tagline = 'Measured thoughts on software.';
-export const role = 'Member of Technical Staff';
+export const role = 'Software Generalist';
 
 // Contact address for the About page. Set it as a repository variable named CONTACT_EMAIL on GitHub
 // (Settings, Secrets and variables, Actions, Variables). Without it, the page explains the address in words.
