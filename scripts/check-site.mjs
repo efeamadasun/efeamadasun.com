@@ -17,7 +17,8 @@ for (const file of files) {
   if ((html.match(/<h1[ >]/g) ?? []).length !== 1) bad.push('needs exactly one h1');
   if (!/<html lang=/.test(html)) bad.push('no language');
   if (!/<meta name="description" content="[^"]{20,}"/.test(html)) bad.push('no useful description');
-  for (const m of html.matchAll(/<(?:script|img|iframe|source|video|audio)[^>]+src="(https?:)?\/\/[^"]+"/g)) bad.push(`loads from another server: ${m[0].slice(0, 90)}`);
+  // GoatCounter's counter is the one exception, and the privacy page describes it.
+  for (const m of html.matchAll(/<(?:script|img|iframe|source|video|audio)[^>]+src="(https?:)?\/\/[^"]+"/g)) if (!m[0].endsWith('src="https://gc.zgo.at/count.js"')) bad.push(`loads from another server: ${m[0].slice(0, 90)}`);
   for (const m of html.matchAll(/<img(?![^>]*alt=)[^>]*>/g)) bad.push(`image without alt: ${m[0].slice(0, 80)}`);
   if (/document\.cookie/.test(html)) bad.push('touches cookies, so the privacy page is no longer true');
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"#?]*)[^"]*"/g)) {
