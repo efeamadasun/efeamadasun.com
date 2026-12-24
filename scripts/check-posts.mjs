@@ -36,7 +36,15 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
   if (/\[ASK/i.test(prose)) errors.push('has an open [ASK] gap');
   if (/^#{1,6} /m.test(prose)) errors.push('contains a heading');
   if (code.some((c) => /^```\s*\n/.test(c))) errors.push('snippet needs a language after the opening ```');
-  if ((body.match(/<mark>/g) ?? []).length + (prose.match(/^> /gm) ?? []).length > 2) errors.push('more than 2 highlights');
+  // A block ending in <cite> is somebody else's words. Any other block is a highlight.
+  const blocks = prose.match(/^>.*(?:\n>.*)*/gm) ?? [];
+  const quotes = blocks.filter((q) => q.includes('<cite>'));
+  if (quotes.length > 1) errors.push('more than 1 quote from somebody else');
+  for (const q of quotes) {
+    if (!/<cite>.*(\]\(https?:|href="https?:|\[\^).*<\/cite>/.test(q)) errors.push('quote needs a link or footnote to its source inside <cite>');
+    if (words(q.replace(/<cite>.*<\/cite>/, '')) > 40) errors.push('quote is over 40 words');
+  }
+  if ((body.match(/<mark>/g) ?? []).length + blocks.length - quotes.length > 2) errors.push('more than 2 highlights');
   const refs = new Set([...body.matchAll(/\[\^([^\]]+)\](?!:)/g)].map((x) => x[1]));
   const defs = new Set([...body.matchAll(/^\[\^([^\]]+)\]:/gm)].map((x) => x[1]));
   for (const r of refs) if (!defs.has(r)) errors.push(`footnote ${r} has no note`);
