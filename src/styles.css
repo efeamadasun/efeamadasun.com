@@ -53,13 +53,13 @@ main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position
 .ruler summary::after, .ruler .tick::before { content: ''; position: absolute; left: var(--edge); top: calc(5 * var(--mm) - 1px); height: 3px; background: currentColor; }
 .ruler summary::after { width: calc(var(--rail) + 6px); }
 /* A year opens and closes. Its clickable part is the year and its long line, not the whole row. */
-.ruler summary { width: max-content; height: calc(10 * var(--mm)); min-width: calc(var(--edge) + var(--rail) + 6px); list-style: none; cursor: pointer; }
+.ruler summary { width: max-content; height: calc(10 * var(--mm)); min-width: calc(var(--edge) + var(--rail) + 34px); list-style: none; cursor: pointer; }
 .ruler summary::-webkit-details-marker { display: none; }
 .ruler summary:focus-visible { outline-offset: 0; }
 .ruler summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.chevron { position: absolute; left: -17px; top: calc(5 * var(--mm) - 5px); width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s ease-out; }
+.chevron { position: absolute; left: calc(var(--edge) + var(--rail) + 16px); top: calc(5 * var(--mm) - 5px); width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s ease-out; }
 .ruler details[open] .chevron { transform: rotate(90deg); }
-.ruler .count { position: absolute; left: calc(var(--edge) + var(--rail) + 18px); top: 0; font-size: 16px; font-weight: 600; line-height: calc(10 * var(--mm)); white-space: nowrap; }
+.ruler .count { position: absolute; left: calc(var(--edge) + var(--rail) + 38px); top: 0; font-size: 16px; font-weight: 600; line-height: calc(10 * var(--mm)); white-space: nowrap; }
 .ruler details[open] .count { display: none; }
 @supports (interpolate-size: allow-keywords) {
   .ruler { interpolate-size: allow-keywords; }
@@ -201,7 +201,6 @@ body:has(.hero) .top { background: #eef2fc; }
   .me b { font-size: 15px; }
   .me small { font-size: 12px; }
   .ruler h2 { font-size: 17px; }
-  .chevron { left: -13px; width: 10px; height: 10px; }
   .ruler .m { font-size: 15px; }
 }
 @media (max-width: 400px) { .me small { width: 8em; margin-left: auto; white-space: normal; } }
