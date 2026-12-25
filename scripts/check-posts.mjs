@@ -58,7 +58,13 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
   for (const f of figures) {
     if (/\n\s*\n/.test(f)) errors.push('figure contains a blank line, which breaks Markdown');
     if (!/<svg[^>]*aria-label="[^"]{15,}"/.test(f) && !/<img[^>]*alt="[^"]{15,}"/.test(f)) errors.push('figure needs a real description (aria-label on svg, alt on img)');
-    if (/<img/.test(f) && !/<figcaption>[\s\S]*(<a |by Efe)/.test(f)) errors.push('image needs a credit in its caption, with a link');
+    // An original cartoon made for the post needs a short caption instead of a credit.
+    const cartoon = f.startsWith('<figure class="cartoon">');
+    if (cartoon) {
+      const caption = words((f.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? '').replace(/<[^>]+>/g, ''));
+      if (!caption) errors.push('cartoon needs a caption');
+    }
+    if (!cartoon && /<img/.test(f) && !/<figcaption>[\s\S]*(<a |by Efe)/.test(f)) errors.push('image needs a credit in its caption, with a link');
   }
   if (/!\[|<img|<svg/.test(prose)) errors.push('put images and diagrams inside <figure>');
   for (const b of BANNED) if (b.test(prose)) errors.push(`banned phrase: ${prose.match(b)[0]}`);

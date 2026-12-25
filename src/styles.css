@@ -182,6 +182,13 @@ body:has(.hero) .top { background: #eef2fc; }
 .post figure svg text { fill: currentColor; stroke: none; font: 600 17px 'Manrope Variable', 'Manrope', system-ui, sans-serif; }
 .post figure svg .solid { fill: currentColor; }
 .post figure img { display: block; max-width: 100%; height: auto; background: #fff; padding: 14px; }
+/* An original cartoon, anywhere in a post: black lines on white, which take the colours of the post. */
+.post .cartoon { margin-block: 2.2em; }
+.post .cartoon:first-child { margin-top: 0; }
+.post:has(.cartoon) { z-index: auto; } /* lets the drawing blend with the page behind it */
+.post .cartoon img { width: 100%; padding: 0; background: none; mix-blend-mode: multiply; }
+[data-tone='dark'] .post .cartoon img { filter: invert(1); mix-blend-mode: screen; }
+.post .cartoon figcaption { text-align: center; text-wrap: balance; font-weight: 500; }
 .post figcaption { margin-top: .7em; font-size: 16px; font-weight: 600; }
 .post h1:has(+ time) { margin-bottom: .35em; }
 .post time { display: block; margin-bottom: 2.75em; font-size: 16px; font-weight: 600; }
