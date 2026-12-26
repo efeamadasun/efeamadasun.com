@@ -7,9 +7,8 @@ export const me = {
   jobTitle: role, sameAs: ['https://www.linkedin.com/in/efeamadasun'],
 };
 
-// Contact address for the About page. Set it as a repository variable named CONTACT_EMAIL on GitHub
-// (Settings, Secrets and variables, Actions, Variables). Without it, the page explains the address in words.
-export const contact = process.env.CONTACT_EMAIL ?? '';
+// Contact address for the About page, which hides it from most address collectors.
+export const contact = 'me@efeamadasun.com';
 
 // Visitor counts by GoatCounter, without cookies. Put in the site code from the account: "efe" for efe.goatcounter.com.
 // Empty means no tracking at all. The privacy page changes to match, and nothing is counted until that page is live.

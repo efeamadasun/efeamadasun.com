@@ -11,10 +11,10 @@ const [user, host] = contact.split('@');
   <article class="post">
     <h1>Hello, I'm Efe.</h1>
     <p>I make software, some of it by typing and some of it by prompting. Getting a product out the door takes more than code, so I wear whichever hat needs wearing.</p>
-    <p>I've spent over 15 years working on large-scale software, mostly in the HR space. It's the kind of software people only notice when it breaks and they can't get paid 😅.</p>
+    <p>I've spent over 15 years working on large-scale software, mostly in the HR space. It's the kind of software people only notice when things go wrong and they can't get paid.</p>
     <p>I've learned a lot along the way: mostly by building things, breaking things, and occasionally figuring out why they broke. This site is where I write down the lessons and observations worth remembering.</p>
     <p>I have a BSc and an MSc in computer science. Outside of software, I tend to pick up hobbies, get obsessed with them for a while, and move on to something else.</p>
-    <p>You can find me on <Ext href="https://www.linkedin.com/in/efeamadasun" rel="me noopener">LinkedIn</Ext> or {host && <span class="mail" hidden><a href="/about/" data-u={user} data-h={host}>drop me an email</a></span>}<span class="words">drop me an email: my first and last name, no space, at gmail.com</span>.</p>
+    <p>You can find me on <Ext href="https://www.linkedin.com/in/efeamadasun" rel="me noopener">LinkedIn</Ext> or <span class="mail" hidden><a href="/about/" data-u={user} data-h={host}>drop me an email</a></span><span class="words">drop me an email: {user}, at {host}</span>.</p>
   </article>
 </Base>
 <script>

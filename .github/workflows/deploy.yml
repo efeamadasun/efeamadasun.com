@@ -16,8 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
-        env:
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
   deploy:
     needs: build
     # Publishes only while the repository variable PUBLISHING_ENABLED is true. Otherwise a push is just built and checked, and a site that is already live stays as it is.
