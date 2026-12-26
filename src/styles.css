@@ -131,6 +131,8 @@ body:has(.hero) .top { background: #eef2fc; }
 /* Somebody else's words: a blockquote that ends with <cite>. Quieter than a highlight, so the two are never confused. */
 .post blockquote:has(cite) { padding: .1em 0 .1em 1.1em; border-left: 4px solid; background: none; color: inherit; font-size: 1.12em; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 .post blockquote cite { display: block; margin-top: .5em; font-size: .8em; font-style: normal; }
+/* A message somebody typed and sent, on its own line: <p class="message">. On the right, like your own side of a chat. */
+.post .message { width: fit-content; max-width: min(18em, 88%); margin: 1.4em 0 1.5em auto; padding: .6em 1em .7em; border: 2px solid; border-radius: 1.1em 1.1em 0 1.1em; line-height: 1.4; }
 .post del::before { content: ' [struck out: '; position: absolute; clip-path: inset(50%); }
 .post del::after { content: '] '; position: absolute; clip-path: inset(50%); }
 .post del { opacity: .75; text-decoration-thickness: .1em; }
